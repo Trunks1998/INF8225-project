@@ -1,0 +1,73 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260419011707
+Username: DESKTOP-MVI7AAN\jmoue
+RunAs User: DESKTOP-MVI7AAN\jmoue
+Configuration Name: 
+Machine: DESKTOP-MVI7AAN (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy ByPass -NoExit -Command & 'C:\Users\jmoue\miniconda3\shell\condabin\conda-hook.ps1' ; conda activate 'C:\Users\jmoue\miniconda3' 
+Process ID: 26148
+PSVersion: 5.1.26100.8115
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8115
+BuildVersion: 10.0.26100.8115
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\benchmark_log.txt
+PS C:\Users\jmoue\OneDrive\Documents\AAA_Env\INF8225_project>
+(inf8225) python .\run_full_benchmark.py
+anthropic/claude-sonnet-4-6 - ReAct
+   Succès : 6/15 (40.0%)
+   Coût total : $0.4491
+   Temps total : 438.9s
+   Tokens total : 74,893
+
+anthropic/claude-opus-4-7 - ToolUse
+   Succès : 9/15 (60.0%)
+   Coût total : $4.4591
+   Temps total : 520.9s
+   Tokens total : 168,403
+
+anthropic/claude-opus-4-7 - ReAct
+   Succès : 6/15 (40.0%)
+   Coût total : $2.2477
+   Temps total : 389.7s
+   Tokens total : 81,742
+
+openai/gpt-4.1 - ToolUse
+   Succès : 8/15 (53.3%)
+   Coût total : $0.3949
+   Temps total : 197.6s
+   Tokens total : 116,772
+
+openai/gpt-4.1 - ReAct
+   Succès : 6/15 (40.0%)
+   Coût total : $0.2268
+   Temps total : 142.4s
+   Tokens total : 64,848
+
+openai/gpt-5.4 - ToolUse
+   Succès : 8/15 (53.3%)
+   Coût total : $0.7320
+   Temps total : 385.0s
+   Tokens total : 121,975
+
+openai/gpt-5.4 - ReAct
+   Succès : 5/15 (33.3%)
+   Coût total : $0.3911
+   Temps total : 259.4s
+   Tokens total : 66,505
+
+======================================================================
+✅✅ Benchmark terminé !
+   python analyze_results.py results/benchmark_20260419_020632.json
+======================================================================
+PS C:\Users\jmoue\OneDrive\Documents\AAA_Env\INF8225_project>
+(inf8225) Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20260419020837
+**********************

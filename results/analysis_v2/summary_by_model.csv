@@ -1,0 +1,5 @@
+﻿provider,model,system_label,tasks,success_count,success_rate,total_cost,total_time,total_tokens
+anthropic,claude-opus-4-7,anthropic / claude-opus-4-7,30,15,50.0,6.706815,910.56,250145
+openai,gpt-4.1,openai / gpt-4.1,30,14,46.67,0.621654,340.01,181620
+anthropic,claude-sonnet-4-6,anthropic / claude-sonnet-4-6,30,14,46.67,1.283271,1011.57,225413
+openai,gpt-5.4,openai / gpt-5.4,30,13,43.33,1.123089,644.35,188480

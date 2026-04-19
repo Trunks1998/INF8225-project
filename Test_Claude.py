@@ -1,13 +1,15 @@
 import os
 from dotenv import load_dotenv
-import anthropic
+
+from llm_backends import get_anthropic_client
 
 load_dotenv()
-client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+client = get_anthropic_client()
+model = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-20250514")
 
 response = client.messages.create(
-    model="claude-sonnet-4-20250514",  # ✅ Version actuelle (Sonnet 4)
+    model=model,
     max_tokens=50,
-    messages=[{"role": "user", "content": "Dis 'Claude fonctionne'"}]
+    messages=[{"role": "user", "content": "Dis 'Claude fonctionne'"}],
 )
-print(response.content[0].text)  # ⚠️ Aussi une typo : "respoanse" → "response"
+print(response.content[0].text)

@@ -1,8 +1,15 @@
-# test_admin_api.py
-from utils import get_remaining_credits
+from utils import get_remaining_credits, summarize_local_results
 
-total_cost = get_remaining_credits()
-if total_cost is not None:
-    print(f"✅ Coût total estimé sur les 7 derniers jours : {total_cost} $")
+remaining = get_remaining_credits()
+if remaining is not None:
+    print(f"✅ Crédits restants estimés : {remaining} $")
 else:
-    print("❌ La récupération des données a échoué.")
+    print("ℹ️ Aucune API admin n'est configurée dans ce projet.")
+    summary = summarize_local_results()
+    if summary:
+        print(f"📁 Dernier benchmark local : {summary['latest_file']}")
+        print(f"🧪 Expériences : {summary['experiments']}")
+        print(f"🔢 Tokens : {summary['total_tokens']:,}")
+        print(f"💰 Coût local cumulé de ce fichier : ${summary['total_cost']:.6f}")
+    else:
+        print("ℹ️ Aucun fichier de benchmark local trouvé dans results/.")
