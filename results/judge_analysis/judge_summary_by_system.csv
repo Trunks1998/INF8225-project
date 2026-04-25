@@ -1,0 +1,9 @@
+﻿provider,model,agent,system_label,full_label,n,benchmark_passes,benchmark_pass_rate,judge_passes,judge_pass_rate,avg_judge_score,avg_judge_confidence,format_ok_rate,correctness_ok_rate,auto_vs_judge_gap,rank_judge
+openai,gpt-4.1,ToolUse,openai / gpt-4.1,openai / gpt-4.1 | ToolUse,15,8,53.33,4,26.67,2.6,4.867,86.67,33.33,-26.66,1
+anthropic,claude-opus-4-7,ToolUse,anthropic / claude-opus-4-7,anthropic / claude-opus-4-7 | ToolUse,15,9,60.0,3,20.0,2.6,4.733,40.0,26.67,-40.0,2
+openai,gpt-5.4,ReAct,openai / gpt-5.4,openai / gpt-5.4 | ReAct,15,5,33.33,3,20.0,2.133,5.0,53.33,20.0,-13.33,3
+openai,gpt-4.1,ReAct,openai / gpt-4.1,openai / gpt-4.1 | ReAct,15,6,40.0,3,20.0,2.067,5.0,53.33,20.0,-20.0,4
+anthropic,claude-opus-4-7,ReAct,anthropic / claude-opus-4-7,anthropic / claude-opus-4-7 | ReAct,15,6,40.0,3,20.0,2.0,4.933,33.33,20.0,-20.0,5
+openai,gpt-5.4,ToolUse,openai / gpt-5.4,openai / gpt-5.4 | ToolUse,15,8,53.33,3,20.0,2.0,4.933,60.0,20.0,-33.33,6
+anthropic,claude-sonnet-4-6,ToolUse,anthropic / claude-sonnet-4-6,anthropic / claude-sonnet-4-6 | ToolUse,15,8,53.33,2,13.33,2.467,4.867,20.0,26.67,-40.0,7
+anthropic,claude-sonnet-4-6,ReAct,anthropic / claude-sonnet-4-6,anthropic / claude-sonnet-4-6 | ReAct,15,6,40.0,2,13.33,1.867,4.933,13.33,20.0,-26.67,8

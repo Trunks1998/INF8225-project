@@ -1,23 +1,20 @@
-# analyze_failures.py
-import json
+"""Petit script utilitaire pour comparer rapidement deux configurations.
+Configure d'abord le .env puis exécute ce fichier pour faire un mini-smoke test.
+"""
+
+import os
 import sys
+sys.path.append(os.path.dirname(__file__))
 
-if len(sys.argv) != 2:
-    print("Usage: python analyze_failures.py results/benchmark_*.json")
-    sys.exit(1)
+from react_agent import run_agent_react
+from tool_use_agent import run_agent_tool_use
 
-with open(sys.argv[1], 'r') as f:
-    data = json.load(f)
+PROMPT = "Calcule la moyenne des nombres 1, 2, 3, 4 et 5 puis affiche-la."
 
-print("\n" + "="*70)
-print("🔍 ANALYSE DES ÉCHECS")
-print("="*70)
-
-failures = [r for r in data if not r['success']]
-
-for fail in failures:
-    print(f"\n❌ Tâche {fail['task_id']} : {fail['task_name']}")
-    print(f"   Agent : {fail['agent']}")
-    print(f"   Catégorie : {fail['category']}")
-    print(f"   Sortie : {fail['output'][:300]}...")
-    print(f"   Erreur : {fail.get('error', 'N/A')}")
+print("=" * 70)
+print("SMOKE TEST AGENTS")
+print("=" * 70)
+print("\nToolUse:")
+print(run_agent_tool_use(PROMPT, max_iterations=3))
+print("\nReAct:")
+print(run_agent_react(PROMPT, max_iterations=3))
