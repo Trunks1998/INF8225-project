@@ -1,0 +1,9 @@
+﻿provider,model,agent,system_label,full_label,tasks,success_count,success_rate,total_cost,total_time,avg_time,total_tokens,avg_tokens,efficiency_score,rank_final
+anthropic,claude-opus-4-7,ToolUse,anthropic / claude-opus-4-7,anthropic / claude-opus-4-7 | ToolUse,15,9,60.0,4.459125,520.85,34.723333333333336,168403,11226.866666666667,0.031138,1
+openai,gpt-4.1,ToolUse,openai / gpt-4.1,openai / gpt-4.1 | ToolUse,15,8,53.33,0.394896,197.57,13.171333333333333,116772,7784.8,0.110907,2
+openai,gpt-5.4,ToolUse,openai / gpt-5.4,openai / gpt-5.4 | ToolUse,15,8,53.33,0.731951,384.96999999999997,25.664666666666665,121975,8131.666666666667,0.070647,3
+anthropic,claude-sonnet-4-6,ToolUse,anthropic / claude-sonnet-4-6,anthropic / claude-sonnet-4-6 | ToolUse,15,8,53.33,0.834156,572.65,38.17666666666666,150520,10034.666666666666,0.058443,4
+openai,gpt-4.1,ReAct,openai / gpt-4.1,openai / gpt-4.1 | ReAct,15,6,40.0,0.22675800000000002,142.44,9.496,64848,4323.2,0.126561,5
+anthropic,claude-sonnet-4-6,ReAct,anthropic / claude-sonnet-4-6,anthropic / claude-sonnet-4-6 | ReAct,15,6,40.0,0.449115,438.92,29.261333333333333,74893,4992.866666666667,0.068734,6
+anthropic,claude-opus-4-7,ReAct,anthropic / claude-opus-4-7,anthropic / claude-opus-4-7 | ReAct,15,6,40.0,2.24769,389.71,25.980666666666664,81742,5449.466666666666,0.033858,7
+openai,gpt-5.4,ReAct,openai / gpt-5.4,openai / gpt-5.4 | ReAct,15,5,33.33,0.391138,259.38,17.291999999999998,66505,4433.666666666667,0.070764,8
