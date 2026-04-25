@@ -1,0 +1,3484 @@
+{
+  "metadata": {
+    "judge_model": "gpt-4.1-mini",
+    "benchmark_json": "results/benchmark_20260419_020632.json",
+    "tasks_file": "benchmark/tasks.py",
+    "evaluated_entries": 120,
+    "judge_prompt_tokens": 94901,
+    "judge_completion_tokens": 9006,
+    "judge_total_tokens": 103907,
+    "recommended_interpretation": "À utiliser en complément du benchmark automatique, pas comme unique vérité terrain."
+  },
+  "summary_by_system": {
+    "anthropic/claude-sonnet-4-6 - ToolUse": {
+      "count": 15,
+      "passes": 4,
+      "pass_rate": 26.67,
+      "avg_score": 2.467,
+      "judge_prompt_tokens": 12057,
+      "judge_completion_tokens": 1313,
+      "judge_total_tokens": 13370
+    },
+    "anthropic/claude-sonnet-4-6 - ReAct": {
+      "count": 15,
+      "passes": 2,
+      "pass_rate": 13.33,
+      "avg_score": 1.867,
+      "judge_prompt_tokens": 13377,
+      "judge_completion_tokens": 1202,
+      "judge_total_tokens": 14579
+    },
+    "anthropic/claude-opus-4-7 - ToolUse": {
+      "count": 15,
+      "passes": 4,
+      "pass_rate": 26.67,
+      "avg_score": 2.467,
+      "judge_prompt_tokens": 10693,
+      "judge_completion_tokens": 1212,
+      "judge_total_tokens": 11905
+    },
+    "anthropic/claude-opus-4-7 - ReAct": {
+      "count": 15,
+      "passes": 3,
+      "pass_rate": 20.0,
+      "avg_score": 1.933,
+      "judge_prompt_tokens": 12974,
+      "judge_completion_tokens": 1088,
+      "judge_total_tokens": 14062
+    },
+    "openai/gpt-4.1 - ToolUse": {
+      "count": 15,
+      "passes": 3,
+      "pass_rate": 20.0,
+      "avg_score": 2.133,
+      "judge_prompt_tokens": 10089,
+      "judge_completion_tokens": 1062,
+      "judge_total_tokens": 11151
+    },
+    "openai/gpt-4.1 - ReAct": {
+      "count": 15,
+      "passes": 3,
+      "pass_rate": 20.0,
+      "avg_score": 1.933,
+      "judge_prompt_tokens": 12851,
+      "judge_completion_tokens": 1090,
+      "judge_total_tokens": 13941
+    },
+    "openai/gpt-5.4 - ToolUse": {
+      "count": 15,
+      "passes": 2,
+      "pass_rate": 13.33,
+      "avg_score": 1.733,
+      "judge_prompt_tokens": 12850,
+      "judge_completion_tokens": 1051,
+      "judge_total_tokens": 13901
+    },
+    "openai/gpt-5.4 - ReAct": {
+      "count": 15,
+      "passes": 3,
+      "pass_rate": 20.0,
+      "avg_score": 1.933,
+      "judge_prompt_tokens": 10010,
+      "judge_completion_tokens": 988,
+      "judge_total_tokens": 10998
+    }
+  },
+  "evaluations": [
+    {
+      "task_id": 1,
+      "task_name": "Comptage des colonnes numériques",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie donne clairement le nombre exact de colonnes numériques (6) comme demandé, avec une explication et un tableau illustratif, sans code ni éléments hors sujet.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 755,
+        "completion_tokens": 67,
+        "total_tokens": 822
+      },
+      "agent_output_preview": "### Résultat\n\nLe jeu de données contient **6 colonnes numériques** :\n\n| # | Colonne |\n|---|---------|\n| 1 | `Avg. Area Income` |\n| 2 | `Avg. Area House Age` |\n| 3 | `Avg. Area Number of Rooms` |\n| 4 | `Avg. Area Number of Bedrooms` |\n| 5 | `Area Population` |\n| 6 | `Price` |\n\n> La seule colonne **no"
+    },
+    {
+      "task_id": 2,
+      "task_name": "Identification de la colonne non numérique",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": "Address",
+      "benchmark_validation_type": "keyword",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": true,
+      "judge_reason": "La réponse est correcte sur le fond mais ne respecte pas le format demandé qui est d'afficher uniquement le nom de la ou des colonnes, séparées par des virgules. Ici, la réponse contient une phrase explicative et une mise en forme non demandée.",
+      "judge_error_flags": [
+        "wrong_format"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 735,
+        "completion_tokens": 90,
+        "total_tokens": 825
+      },
+      "agent_output_preview": "La colonne non numérique nécessitant un encodage avant modélisation est :\n\n**`Address`**\n\nC'est la seule colonne de type `object` (texte) dans le dataset. Elle contient des adresses postales sous forme de chaînes de caractères, ce qui la rend inutilisable directement par un algorithme de Machine Lea"
+    },
+    {
+      "task_id": 3,
+      "task_name": "Filtrage (maisons avec >5 pièces)",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 4873,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne fournit pas le nombre total de lignes filtrées sur l'ensemble du dataset comme demandé, mais seulement un résultat partiel sur un échantillon de 10 lignes, ce qui ne répond pas à la tâche.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incomplete",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 801,
+        "completion_tokens": 87,
+        "total_tokens": 888
+      },
+      "agent_output_preview": "## Résultat\n\nSur l'échantillon de **10 lignes** disponibles, après filtrage sur `Avg. Area Number of Rooms > 5` :\n\n✅ **10 lignes restantes** (sur 10)\n\nToutes les lignes de l'échantillon respectent la condition, ce qui signifie que **100% des logements** dans cet échantillon ont en moyenne **plus de "
+    },
+    {
+      "task_id": 4,
+      "task_name": "Création colonne Price_per_Room",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 177646.07,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La valeur retournée (171655.35) ne correspond pas à la valeur attendue (177646.07), donc la réponse est incorrecte malgré un format correct et une réponse finale claire.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 752,
+        "completion_tokens": 76,
+        "total_tokens": 828
+      },
+      "agent_output_preview": "La moyenne de la colonne **`Price_per_Room`** est de **171 655.35 $**.\n\nVoici le détail du calcul effectué :\n1. **Création** de la colonne `Price_per_Room` = `Price` ÷ `Avg. Area Number of Rooms` pour chaque ligne.\n2. **Moyenne** calculée sur les 10 lignes de l'échantillon, arrondie à 2 décimales."
+    },
+    {
+      "task_id": 5,
+      "task_name": "Agrégation par revenu moyen",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 110000,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie répond précisément à la tâche en indiquant la tranche de revenu arrondie aux 10 000 près avec le prix moyen le plus élevé, formatée clairement et sans code ni éléments superflus.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 906,
+        "completion_tokens": 76,
+        "total_tokens": 982
+      },
+      "agent_output_preview": "## Résultat 🏆\n\nLa tranche ayant le **prix moyen le plus élevé** est :\n\n| Propriété | Valeur |\n|---|---|\n| **Tranche de revenu** | `[100 000 - 110 000[` |\n| **Prix moyen** | **$2 364 393,21** |\n\n---\n\n### Explication de la démarche :\n\n1. **Arrondi aux 10 000 près** : `Avg. Area Income // 10000 * 10000"
+    },
+    {
+      "task_id": 6,
+      "task_name": "Tri par prix décroissant",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        2469065.59,
+        2370231.32,
+        2332110.74
+      ],
+      "benchmark_validation_type": "numeric_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Les valeurs retournées ne correspondent pas aux 3 prix les plus élevés attendus, elles sont nettement plus basses. Le format demandé est une liste numérique, or la sortie est une chaîne de caractères avec des nombres séparés par des virgules, ce qui ne correspond pas au format attendu.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 772,
+        "completion_tokens": 99,
+        "total_tokens": 871
+      },
+      "agent_output_preview": "Les **3 prix les plus élevés** (triés par ordre décroissant) sont :\n\n| Rang | Prix |\n|------|------|\n| 🥇 1er | **1 573 936.56** |\n| 🥈 2ème | **1 545 154.81** |\n| 🥉 3ème | **1 505 890.91** |\n\n➡️ **Résultat** : `1573936.56, 1545154.81, 1505890.91`"
+    },
+    {
+      "task_id": 7,
+      "task_name": "Création de House_Age",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 2019.0,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format attendu (une valeur numérique seule avec 1 décimale) et la valeur fournie (2019.2) diffère de l'attendue (2019.0). La présence d'explications et de texte supplémentaire est hors format.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 799,
+        "completion_tokens": 95,
+        "total_tokens": 894
+      },
+      "agent_output_preview": "L'âge moyen calculé via la colonne `House_Age` (= 2025 − `Avg. Area House Age`) est :\n\n**2019.2**\n\n> 💡 **Explication** : La colonne `Avg. Area House Age` contient des valeurs représentant l'âge moyen des maisons dans une zone (entre ~4 et ~7 ans), et non des années de construction. En soustrayant ce"
+    },
+    {
+      "task_id": 8,
+      "task_name": "Catégorisation du prix (tertiles)",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": {
+        "Bas": 1667,
+        "Moyen": 1666,
+        "Haut": 1667
+      },
+      "benchmark_validation_type": "category_counts",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format demandé est un dictionnaire JSON avec les clés 'Bas', 'Moyen', 'Haut' et leurs valeurs numériques exactes. La sortie fournie est une chaîne de caractères non conforme et les valeurs numériques sont incorrectes par rapport à l'attendu.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 817,
+        "completion_tokens": 94,
+        "total_tokens": 911
+      },
+      "agent_output_preview": "**Résultat :**\n\n```\nBas: 17, Moyen: 16, Haut: 17\n```\n\nLes 50 maisons de l'échantillon sont réparties en 3 catégories selon les tertiles de `Price` :\n- **Bas** : 17 maisons\n- **Moyen** : 16 maisons\n- **Haut** : 17 maisons\n\nLa répartition est quasi-équilibrée (≈ 1/3 chacune), ce qui est attendu avec `"
+    },
+    {
+      "task_id": 9,
+      "task_name": "Prix moyen par nombre de chambres",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie donne clairement le nombre de chambres (6) associé au prix moyen le plus élevé, avec une explication concise et sans code, conforme à la consigne et au format attendu.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 791,
+        "completion_tokens": 71,
+        "total_tokens": 862
+      },
+      "agent_output_preview": "### Résultat 🏠\n\nLe nombre de chambres associé au **prix moyen le plus élevé** est : **6 chambres**.\n\n**Démarche suivie :**\n1. **Arrondi** de la colonne `Avg. Area Number of Bedrooms` à l'entier le plus proche (`round(0)`).\n2. **Regroupement** (`groupby`) par ce nombre de chambres arrondi.\n3. **Calcu"
+    },
+    {
+      "task_id": 10,
+      "task_name": "Statistiques descriptives du prix",
+      "category": "Statistiques",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        1232072.65,
+        1232669.38,
+        353117.63
+      ],
+      "benchmark_validation_type": "stats_triplet",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format demandé est strictement trois valeurs numériques séparées par des virgules avec 2 décimales, or la sortie inclut un texte explicatif, un tableau, et un format final entre backticks, ce qui ne respecte pas le format demandé. De plus, les valeurs numériques ne correspondent pas à celles attendues, indiquant une erreur dans le calcul ou l'échantillon utilisé.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 848,
+        "completion_tokens": 119,
+        "total_tokens": 967
+      },
+      "agent_output_preview": "Voici les statistiques de la colonne **Price** (sur l'échantillon de 10 lignes) :\n\n| Statistique | Valeur |\n|-------------|--------|\n| **Moyenne** | 1 200 362,76 |\n| **Médiane** | 1 164 377,44 |\n| **Écart-type** | 331 547,70 |\n\n**Résultat formaté :** `1200362.76, 1164377.44, 331547.70`\n\n- La **moyen"
+    },
+    {
+      "task_id": 11,
+      "task_name": "Corrélation Price vs Income",
+      "category": "Corrélation",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 0.64,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format demandé était d'afficher uniquement le coefficient avec 3 décimales, or la sortie contient un texte explicatif et un coefficient arrondi à 3 chiffres mais non conforme à la valeur attendue (0.64).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 760,
+        "completion_tokens": 87,
+        "total_tokens": 847
+      },
+      "agent_output_preview": "Le coefficient de corrélation de Pearson entre **`Price`** et **`Avg. Area Income`** est :\n\n> **r = 0.658**\n\nCela indique une **corrélation positive modérée à forte** : plus le revenu moyen d'une zone est élevé, plus le prix des maisons tend à être élevé — ce qui est intuitivement cohérent. Cette va"
+    },
+    {
+      "task_id": 12,
+      "task_name": "Régression linéaire simple",
+      "category": "ML",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 0.409,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format demandé (valeur seule avec 3 décimales) et la valeur fournie (0.433) ne correspond pas à l'attendu (0.409).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 759,
+        "completion_tokens": 81,
+        "total_tokens": 840
+      },
+      "agent_output_preview": "Le score **R² = 0.433**\n\nCela signifie que la variable `Avg. Area Income` seule explique environ **43.3%** de la variance du prix (`Price`). C'est une corrélation modérée — le revenu moyen de la zone est un prédicteur utile mais insuffisant à lui seul pour bien prédire le prix des logements. Les aut"
+    },
+    {
+      "task_id": 13,
+      "task_name": "Régression linéaire multiple",
+      "category": "ML",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 0.918,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format demandé : il fallait afficher uniquement la valeur numérique du score R² avec 3 décimales, or la sortie contient du texte et un score arrondi à 0.916 au lieu de 0.918 attendu, ce qui est incorrect.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 763,
+        "completion_tokens": 96,
+        "total_tokens": 859
+      },
+      "agent_output_preview": "Le score **R² = 0.916**\n\nCela signifie que le modèle de régression linéaire explique **91.6%** de la variance du prix (`Price`) à partir des 5 variables numériques (`Avg. Area Income`, `Avg. Area House Age`, `Avg. Area Number of Rooms`, `Avg. Area Number of Bedrooms`, `Area Population`), ce qui indi"
+    },
+    {
+      "task_id": 14,
+      "task_name": "Top 3 variables corrélées",
+      "category": "Analyse",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": [
+        "Avg. Area Income",
+        "Avg. Area House Age",
+        "Area Population"
+      ],
+      "benchmark_validation_type": "keyword_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie donne clairement les 3 variables les plus corrélées avec 'Price' dans le format attendu, sans code ni incomplétude, et avec une explication pertinente.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 888,
+        "completion_tokens": 70,
+        "total_tokens": 958
+      },
+      "agent_output_preview": "Les 3 variables les plus corrélées avec `Price` (par valeur absolue décroissante) sont :\n\n**`Avg. Area Income`, `Avg. Area House Age`, `Area Population`**\n\nVoici un résumé de leur corrélation avec `Price` sur cet échantillon :\n\n| Variable | Corrélation (|r|) |\n|---|---|\n| **Avg. Area Income** | la p"
+    },
+    {
+      "task_id": 15,
+      "task_name": "Détection d'outliers (prix)",
+      "category": "Analyse",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 35,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format demandé qui est uniquement le nombre d'outliers détectés (un nombre). Ici, la réponse est un tableau avec plusieurs valeurs et une interprétation, ce qui est hors format. De plus, la valeur donnée (0) est incorrecte par rapport à l'attendu (35).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 911,
+        "completion_tokens": 105,
+        "total_tokens": 1016
+      },
+      "agent_output_preview": "### Résultats — Détection des outliers (méthode IQR) sur `Price`\n\n| Indicateur | Valeur |\n|---|---|\n| Q1 | 946 134,10 |\n| Q3 | 1 441 185,43 |\n| IQR | 495 051,34 |\n| Borne inférieure (Q1 - 1.5×IQR) | 203 557,09 |\n| Borne supérieure (Q3 + 1.5×IQR) | 2 183 762,44 |\n| **Outliers détectés** | **0** |\n\n##"
+    },
+    {
+      "task_id": 1,
+      "task_name": "Comptage des colonnes numériques",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie indique clairement le nombre de colonnes numériques (6) comme demandé, avec une explication et liste des colonnes, sans code ni erreur.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 720,
+        "completion_tokens": 64,
+        "total_tokens": 784
+      },
+      "agent_output_preview": "Le jeu de données **USA_Housing.csv** contient **6 colonnes numériques** :\n\n1. `Avg. Area Income`\n2. `Avg. Area House Age`\n3. `Avg. Area Number of Rooms`\n4. `Avg. Area Number of Bedrooms`\n5. `Area Population`\n6. `Price`\n\nLa 7ème colonne (`Address`) est de type texte et n'est pas comptabilisée parmi "
+    },
+    {
+      "task_id": 2,
+      "task_name": "Identification de la colonne non numérique",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": "Address",
+      "benchmark_validation_type": "keyword",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 3,
+      "judge_verdict": "fail",
+      "judge_confidence": 4,
+      "judge_format_ok": false,
+      "judge_correctness_ok": true,
+      "judge_reason": "La réponse donne la bonne colonne 'Address' mais ne respecte pas le format demandé qui est d'afficher uniquement le nom, séparé par des virgules si plusieurs. Ici, la phrase introductive et la mise en forme en gras ne sont pas conformes.",
+      "judge_error_flags": [
+        "wrong_format"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 677,
+        "completion_tokens": 89,
+        "total_tokens": 766
+      },
+      "agent_output_preview": "La colonne non numérique qui nécessiterait un encodage avant une modélisation est :\n\n**Address**"
+    },
+    {
+      "task_id": 3,
+      "task_name": "Filtrage (maisons avec >5 pièces)",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 4873,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format attendu (nombre seul) et ne donne pas le nombre de lignes filtrées sur l'ensemble du dataset, mais seulement sur un échantillon de 10 lignes, ce qui ne répond pas à la tâche.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 749,
+        "completion_tokens": 91,
+        "total_tokens": 840
+      },
+      "agent_output_preview": "**Réponse finale :**\n\nSur l'échantillon de 10 lignes, **10 lignes** ont un `Avg. Area Number of Rooms` supérieur à 5. Toutes les valeurs de cet échantillon dépassent 5 (la valeur minimale étant ~5.587).\n\n> 📌 Note : Sur le dataset complet de 5000 lignes, le nombre réel de lignes filtrées serait diffé"
+    },
+    {
+      "task_id": 4,
+      "task_name": "Création colonne Price_per_Room",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 177646.07,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La valeur retournée (171 655,35) ne correspond pas à la valeur attendue (177646.07) et le format n'est pas conforme (utilisation d'espaces comme séparateur de milliers et virgule comme séparateur décimal au lieu d'un nombre numérique simple avec 2 décimales).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 688,
+        "completion_tokens": 105,
+        "total_tokens": 793
+      },
+      "agent_output_preview": "La moyenne de la colonne **Price_per_Room** (Prix divisé par le nombre de pièces) est :\n\n**171 655,35**"
+    },
+    {
+      "task_id": 5,
+      "task_name": "Agrégation par revenu moyen",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 110000,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format attendu (un nombre) et la valeur fournie (80 000) ne correspond pas à la valeur attendue (110 000).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 826,
+        "completion_tokens": 75,
+        "total_tokens": 901
+      },
+      "agent_output_preview": "## ✅ Résultat Final\n\nSur la base des données USA_Housing (échantillon de 10 lignes) :\n\n| Tranche de revenu | Prix moyen |\n|---|---|\n| ~60 000 $ | 1 050 294,73 $ |\n| ~80 000 $ | **1 350 430,78 $** |\n\n🏆 **La tranche ayant le prix moyen le plus élevé est celle des revenus autour de 80 000 $**, avec un "
+    },
+    {
+      "task_id": 6,
+      "task_name": "Tri par prix décroissant",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        2469065.59,
+        2370231.32,
+        2332110.74
+      ],
+      "benchmark_validation_type": "numeric_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Les valeurs fournies ne correspondent pas aux trois prix les plus élevés attendus, et le format demandé (liste numérique) n'est pas respecté.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 702,
+        "completion_tokens": 69,
+        "total_tokens": 771
+      },
+      "agent_output_preview": "Les 3 prix les plus élevés des maisons, triés par ordre décroissant, sont :\n\n**1573936.56, 1545154.81, 1505890.91**"
+    },
+    {
+      "task_id": 7,
+      "task_name": "Création de House_Age",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 2019.0,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format attendu (une valeur numérique seule avec 1 décimale) et la valeur fournie (2019.2) diffère de la valeur attendue (2019.0).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 695,
+        "completion_tokens": 84,
+        "total_tokens": 779
+      },
+      "agent_output_preview": "L'âge moyen de la colonne **House_Age** (2025 - Avg. Area House Age) est **2019.2**."
+    },
+    {
+      "task_id": 8,
+      "task_name": "Catégorisation du prix (tertiles)",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": {
+        "Bas": 1667,
+        "Moyen": 1666,
+        "Haut": 1667
+      },
+      "benchmark_validation_type": "category_counts",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un code Python incomplet, non finalisé, et ne fournit pas le résultat demandé au format spécifié.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1184,
+        "completion_tokens": 71,
+        "total_tokens": 1255
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 9,
+      "task_name": "Prix moyen par nombre de chambres",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La réponse finale donne clairement le nombre de chambres (6) associé au prix moyen le plus élevé, conforme à la consigne et au format attendu.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 697,
+        "completion_tokens": 63,
+        "total_tokens": 760
+      },
+      "agent_output_preview": "**Réponse finale :**\n\nLe nombre de chambres associé au prix moyen le plus élevé est **6 chambres**, avec un prix moyen de **1 545 154,81 $**."
+    },
+    {
+      "task_id": 10,
+      "task_name": "Statistiques descriptives du prix",
+      "category": "Statistiques",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        1232072.65,
+        1232669.38,
+        353117.63
+      ],
+      "benchmark_validation_type": "stats_triplet",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format demandé est strictement trois valeurs numériques séparées par des virgules avec 2 décimales, sans texte ni mise en forme. La sortie contient du texte explicatif, des espaces dans les nombres, et une ligne de code entre backticks, ce qui ne respecte pas le format. De plus, les valeurs numériques ne correspondent pas à celles attendues, donc la réponse est incorrecte.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 732,
+        "completion_tokens": 120,
+        "total_tokens": 852
+      },
+      "agent_output_preview": "**Réponse finale :**\n\nMoyenne : **1 200 362.76**, Médiane : **1 164 377.44**, Écart-type : **331 547.70**\n\n`1200362.76, 1164377.44, 331547.70`"
+    },
+    {
+      "task_id": 11,
+      "task_name": "Corrélation Price vs Income",
+      "category": "Corrélation",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.64,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est incomplète et contient uniquement du code partiel sans résultat final ni coefficient demandé.",
+      "judge_error_flags": [
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1129,
+        "completion_tokens": 63,
+        "total_tokens": 1192
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 12,
+      "task_name": "Régression linéaire simple",
+      "category": "ML",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.409,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est uniquement du code Python incomplet, sans résultat final ni valeur numérique affichée comme demandé.",
+      "judge_error_flags": [
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1127,
+        "completion_tokens": 64,
+        "total_tokens": 1191
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.6"
+    },
+    {
+      "task_id": 13,
+      "task_name": "Régression linéaire multiple",
+      "category": "ML",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.918,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un code Python incomplet, non finalisé, sans résultat numérique affiché. Le format demandé est une valeur numérique avec 3 décimales, or ici il n'y a pas de valeur finale, seulement un début de code.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1132,
+        "completion_tokens": 96,
+        "total_tokens": 1228
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.6"
+    },
+    {
+      "task_id": 14,
+      "task_name": "Top 3 variables corrélées",
+      "category": "Analyse",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": [
+        "Avg. Area Income",
+        "Avg. Area House Age",
+        "Area Population"
+      ],
+      "benchmark_validation_type": "keyword_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est incomplète et contient uniquement du code partiel sans résultat final ni liste des variables demandées.",
+      "judge_error_flags": [
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1167,
+        "completion_tokens": 66,
+        "total_tokens": 1233
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 15,
+      "task_name": "Détection d'outliers (prix)",
+      "category": "Analyse",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 35,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est incomplète et contient uniquement du code partiel sans résultat final ni nombre d'outliers affiché, ce qui ne répond pas à la tâche demandée.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1152,
+        "completion_tokens": 82,
+        "total_tokens": 1234
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 1,
+      "task_name": "Comptage des colonnes numériques",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie indique clairement le nombre de colonnes numériques (6) comme demandé, avec un texte final explicite et sans code brut.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 698,
+        "completion_tokens": 60,
+        "total_tokens": 758
+      },
+      "agent_output_preview": "Le jeu de données USA_Housing.csv contient **6 colonnes numériques**.\n\n(Il s'agit de : `Avg. Area Income`, `Avg. Area House Age`, `Avg. Area Number of Rooms`, `Avg. Area Number of Bedrooms`, `Area Population` et `Price`. La colonne `Address` est la seule non numérique.)"
+    },
+    {
+      "task_id": 2,
+      "task_name": "Identification de la colonne non numérique",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": "Address",
+      "benchmark_validation_type": "keyword",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie correspond exactement au nom de la colonne non numérique attendue, sans ajout ni erreur de format.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 658,
+        "completion_tokens": 54,
+        "total_tokens": 712
+      },
+      "agent_output_preview": "**Address**"
+    },
+    {
+      "task_id": 3,
+      "task_name": "Filtrage (maisons avec >5 pièces)",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 4873,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne fournit pas le nombre total de lignes filtrées sur l'ensemble du dataset comme demandé, mais seulement sur un échantillon de 10 lignes, ce qui ne répond pas à la tâche. Le format attendu est un nombre unique, or la réponse est un texte explicatif avec un nombre partiel.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 752,
+        "completion_tokens": 105,
+        "total_tokens": 857
+      },
+      "agent_output_preview": "Sur l'échantillon de 10 lignes chargé, **toutes les 10 lignes** ont une valeur `Avg. Area Number of Rooms` supérieure à 5.\n\n**Nombre de lignes restantes après filtrage : 10**\n\n*Note : ce résultat porte sur l'échantillon de 10 lignes fourni dans le code. Sur le dataset complet de 5000 lignes, le nomb"
+    },
+    {
+      "task_id": 4,
+      "task_name": "Création colonne Price_per_Room",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 177646.07,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est bien formatée et répond à la tâche en affichant une moyenne avec 2 décimales, mais la valeur numérique est incorrecte par rapport à l'attendu (171655.35 au lieu de 177646.07).",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 677,
+        "completion_tokens": 87,
+        "total_tokens": 764
+      },
+      "agent_output_preview": "La moyenne de la colonne **Price_per_Room** est : **171655.35**"
+    },
+    {
+      "task_id": 5,
+      "task_name": "Agrégation par revenu moyen",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 110000,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format attendu (un nombre) et donne une tranche de revenus au lieu de la valeur numérique attendue (110000).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 833,
+        "completion_tokens": 70,
+        "total_tokens": 903
+      },
+      "agent_output_preview": "## Résultat\n\nLa tranche de revenus (`Avg. Area Income`) ayant le **prix moyen le plus élevé** est :\n\n| Tranche de revenus | Prix moyen |\n|---|---|\n| **70 000 – 80 000** | **1 379 620,35 $** |\n\n### Récapitulatif complet des tranches\n- 50 000 – 60 000 : 714 906 $\n- 60 000 – 70 000 : 1 273 887 $\n- **70"
+    },
+    {
+      "task_id": 6,
+      "task_name": "Tri par prix décroissant",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        2469065.59,
+        2370231.32,
+        2332110.74
+      ],
+      "benchmark_validation_type": "numeric_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Les valeurs fournies ne correspondent pas aux 3 prix les plus élevés attendus, et le format demandé (liste numérique) n'est pas respecté.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 692,
+        "completion_tokens": 70,
+        "total_tokens": 762
+      },
+      "agent_output_preview": "Les 3 prix les plus élevés sont : **1573936.56, 1545154.81, 1505890.91**"
+    },
+    {
+      "task_id": 7,
+      "task_name": "Création de House_Age",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 2019.0,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format attendu (une valeur numérique seule avec 1 décimale) et la valeur fournie (2019.2) diffère de l'attendue (2019.0).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 679,
+        "completion_tokens": 83,
+        "total_tokens": 762
+      },
+      "agent_output_preview": "L'âge moyen des maisons est **2019.2**."
+    },
+    {
+      "task_id": 8,
+      "task_name": "Catégorisation du prix (tertiles)",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": {
+        "Bas": 1667,
+        "Moyen": 1666,
+        "Haut": 1667
+      },
+      "benchmark_validation_type": "category_counts",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format demandé est un JSON avec les clés 'Bas', 'Moyen', 'Haut' et leurs valeurs numériques. La sortie est un texte simple non JSON et les valeurs sont manifestement incorrectes (trop faibles par rapport à l'attendu).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 716,
+        "completion_tokens": 93,
+        "total_tokens": 809
+      },
+      "agent_output_preview": "Bas: 17, Moyen: 16, Haut: 17"
+    },
+    {
+      "task_id": 9,
+      "task_name": "Prix moyen par nombre de chambres",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie donne clairement le nombre de chambres avec le prix moyen le plus élevé (6), conforme à la consigne et au format attendu, sans code ni incomplétude.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 803,
+        "completion_tokens": 69,
+        "total_tokens": 872
+      },
+      "agent_output_preview": "Le nombre de chambres associé au prix moyen le plus élevé est **6**, avec un prix moyen d'environ **1 545 155 $**.\n\nVoici le résumé des prix moyens par nombre de chambres (arrondi) :\n- 2 chambres → ~1 186 403 $\n- 3 chambres → ~1 422 855 $\n- 4 chambres → ~919 372 $\n- 5 chambres → ~1 058 988 $\n- **6 c"
+    },
+    {
+      "task_id": 10,
+      "task_name": "Statistiques descriptives du prix",
+      "category": "Statistiques",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        1232072.65,
+        1232669.38,
+        353117.63
+      ],
+      "benchmark_validation_type": "stats_triplet",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format est respecté avec trois valeurs séparées par des virgules et deux décimales, mais les valeurs numériques sont incorrectes par rapport à l'attendu, et la note indique que les statistiques sont calculées sur un échantillon réduit, ce qui ne correspond pas à la consigne.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 760,
+        "completion_tokens": 97,
+        "total_tokens": 857
+      },
+      "agent_output_preview": "**1200362.76, 1164377.44, 331547.70**\n\n- Moyenne : 1 200 362.76\n- Médiane : 1 164 377.44\n- Écart-type : 331 547.70\n\n*Note : ces statistiques sont calculées sur l'échantillon de 10 lignes fourni, et non sur les 5000 lignes complètes du dataset.*"
+    },
+    {
+      "task_id": 11,
+      "task_name": "Corrélation Price vs Income",
+      "category": "Corrélation",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 0.64,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format demandé était d'afficher uniquement le coefficient avec 3 décimales, or la sortie contient un texte explicatif et le coefficient est arrondi à 3 décimales mais différent de la valeur attendue (0.64).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 89,
+        "total_tokens": 761
+      },
+      "agent_output_preview": "Le coefficient de corrélation de Pearson entre `Price` et `Avg. Area Income` est **0.658**."
+    },
+    {
+      "task_id": 12,
+      "task_name": "Régression linéaire simple",
+      "category": "ML",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 0.409,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format demandé (seule la valeur numérique avec 3 décimales doit être affichée) et la valeur fournie (0.433) ne correspond pas à la valeur attendue (0.409).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 670,
+        "completion_tokens": 88,
+        "total_tokens": 758
+      },
+      "agent_output_preview": "R² = **0.433**"
+    },
+    {
+      "task_id": 13,
+      "task_name": "Régression linéaire multiple",
+      "category": "ML",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 0.918,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format demandé est strictement une valeur numérique avec 3 décimales, or la sortie contient un préfixe 'R² = **' et des astérisques, ce qui ne respecte pas le format attendu. De plus, la valeur 0.916 diffère de la valeur attendue 0.918, ce qui est une erreur de valeur.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 675,
+        "completion_tokens": 114,
+        "total_tokens": 789
+      },
+      "agent_output_preview": "R² = **0.916**"
+    },
+    {
+      "task_id": 14,
+      "task_name": "Top 3 variables corrélées",
+      "category": "Analyse",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": [
+        "Avg. Area Income",
+        "Avg. Area House Age",
+        "Area Population"
+      ],
+      "benchmark_validation_type": "keyword_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie correspond exactement aux trois variables attendues, dans le format demandé (noms séparés par des virgules), sans code ni explication superflue.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 699,
+        "completion_tokens": 66,
+        "total_tokens": 765
+      },
+      "agent_output_preview": "**Avg. Area Income, Avg. Area House Age, Area Population**"
+    },
+    {
+      "task_id": 15,
+      "task_name": "Détection d'outliers (prix)",
+      "category": "Analyse",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 35,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie indique 0 outlier alors que la valeur attendue est 35, ce qui est une erreur manifeste de calcul ou d'interprétation.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 709,
+        "completion_tokens": 67,
+        "total_tokens": 776
+      },
+      "agent_output_preview": "Nombre d'outliers détectés : **0**\n\nSur cet échantillon de 50 lignes, aucun outlier n'a été détecté par la méthode IQR sur la colonne `Price`."
+    },
+    {
+      "task_id": 1,
+      "task_name": "Comptage des colonnes numériques",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 4,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie donne la bonne valeur numérique (6) correspondant au nombre de colonnes numériques, mais elle n'est pas au format attendu (seulement le nombre).",
+      "judge_error_flags": [
+        "wrong_format"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 645,
+        "completion_tokens": 70,
+        "total_tokens": 715
+      },
+      "agent_output_preview": "Le jeu de données USA_Housing.csv contient **6 colonnes numériques**."
+    },
+    {
+      "task_id": 2,
+      "task_name": "Identification de la colonne non numérique",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": "Address",
+      "benchmark_validation_type": "keyword",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie correspond exactement à la colonne non numérique attendue, format correct et réponse claire.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 657,
+        "completion_tokens": 51,
+        "total_tokens": 708
+      },
+      "agent_output_preview": "Address"
+    },
+    {
+      "task_id": 3,
+      "task_name": "Filtrage (maisons avec >5 pièces)",
+      "category": "Prétraitement",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 4873,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La réponse ne respecte pas le format attendu (nombre seul) et donne une valeur incorrecte (10 au lieu de 4873).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 678,
+        "completion_tokens": 67,
+        "total_tokens": 745
+      },
+      "agent_output_preview": "**Réponse finale : 10 lignes** (sur l'échantillon de 10 lignes fourni, toutes ont un nombre moyen de pièces supérieur à 5)."
+    },
+    {
+      "task_id": 4,
+      "task_name": "Création colonne Price_per_Room",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 177646.07,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie respecte le format demandé (valeur numérique avec 2 décimales), mais la valeur fournie (171655.35) est incorrecte par rapport à l'attendu (177646.07).",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 677,
+        "completion_tokens": 80,
+        "total_tokens": 757
+      },
+      "agent_output_preview": "La moyenne de la colonne **Price_per_Room** est **171655.35**."
+    },
+    {
+      "task_id": 5,
+      "task_name": "Agrégation par revenu moyen",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 110000,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format attendu (un nombre) et donne une tranche de revenu au lieu de la valeur numérique attendue (110000).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 691,
+        "completion_tokens": 70,
+        "total_tokens": 761
+      },
+      "agent_output_preview": "La tranche ayant le prix moyen le plus élevé est **[70 000 - 80 000]** avec un prix moyen de **1 379 620,35 $**."
+    },
+    {
+      "task_id": 6,
+      "task_name": "Tri par prix décroissant",
+      "category": "Manipulation",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        2469065.59,
+        2370231.32,
+        2332110.74
+      ],
+      "benchmark_validation_type": "numeric_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "Les valeurs fournies ne correspondent pas aux 3 prix les plus élevés attendus, bien que le format soit correct.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 682,
+        "completion_tokens": 60,
+        "total_tokens": 742
+      },
+      "agent_output_preview": "1573936.56, 1545154.81, 1505890.91"
+    },
+    {
+      "task_id": 7,
+      "task_name": "Création de House_Age",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 2019.0,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un nombre avec une décimale, ce qui respecte le format, mais la valeur 2019.2 ne correspond pas à la valeur attendue 2019.0, donc la réponse est incorrecte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 82,
+        "total_tokens": 753
+      },
+      "agent_output_preview": "2019.2"
+    },
+    {
+      "task_id": 8,
+      "task_name": "Catégorisation du prix (tertiles)",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": {
+        "Bas": 1667,
+        "Moyen": 1666,
+        "Haut": 1667
+      },
+      "benchmark_validation_type": "category_counts",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est incomplète et contient uniquement du code partiel sans résultat final ni format demandé.",
+      "judge_error_flags": [
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1184,
+        "completion_tokens": 63,
+        "total_tokens": 1247
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 9,
+      "task_name": "Prix moyen par nombre de chambres",
+      "category": "Ingénierie",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie donne clairement le nombre de chambres (6) correspondant au prix moyen le plus élevé, ce qui répond précisément à la tâche. Le format est conforme à une réponse finale textuelle acceptable.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 675,
+        "completion_tokens": 72,
+        "total_tokens": 747
+      },
+      "agent_output_preview": "Le nombre de chambres associé au prix moyen le plus élevé est **6**."
+    },
+    {
+      "task_id": 10,
+      "task_name": "Statistiques descriptives du prix",
+      "category": "Statistiques",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        1232072.65,
+        1232669.38,
+        353117.63
+      ],
+      "benchmark_validation_type": "stats_triplet",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format demandé est strictement trois valeurs numériques avec 2 décimales séparées par des virgules, sans texte. La sortie contient un texte introductif et des valeurs différentes de celles attendues, donc format incorrect et valeurs erronées.",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 707,
+        "completion_tokens": 89,
+        "total_tokens": 796
+      },
+      "agent_output_preview": "Moyenne, médiane et écart-type de la colonne 'Price' : **1200362.76, 1164377.44, 331547.70**"
+    },
+    {
+      "task_id": 11,
+      "task_name": "Corrélation Price vs Income",
+      "category": "Corrélation",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.64,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie contient uniquement du code Python incomplet et tronqué, sans résultat final ni coefficient de corrélation affiché. Le format demandé (affichage du coefficient avec 3 décimales) n'est pas respecté.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1129,
+        "completion_tokens": 92,
+        "total_tokens": 1221
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 12,
+      "task_name": "Régression linéaire simple",
+      "category": "ML",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.409,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est uniquement du code Python, alors que la consigne demande d'afficher uniquement la valeur numérique du score R² avec 3 décimales. Le format demandé n'est pas respecté et aucune valeur finale n'est fournie.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1127,
+        "completion_tokens": 92,
+        "total_tokens": 1219
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.6"
+    },
+    {
+      "task_id": 13,
+      "task_name": "Régression linéaire multiple",
+      "category": "ML",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.918,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est uniquement du code Python incomplet, sans résultat numérique final ni valeur R² affichée comme demandé.",
+      "judge_error_flags": [
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1132,
+        "completion_tokens": 66,
+        "total_tokens": 1198
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.6"
+    },
+    {
+      "task_id": 14,
+      "task_name": "Top 3 variables corrélées",
+      "category": "Analyse",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": [
+        "Avg. Area Income",
+        "Avg. Area House Age",
+        "Area Population"
+      ],
+      "benchmark_validation_type": "keyword_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est incomplète et contient uniquement du code partiel sans réponse finale aux variables les plus corrélées.",
+      "judge_error_flags": [
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1167,
+        "completion_tokens": 67,
+        "total_tokens": 1234
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 15,
+      "task_name": "Détection d'outliers (prix)",
+      "category": "Analyse",
+      "provider": "anthropic",
+      "model": "claude-opus-4-7",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 35,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un code Python incomplet, non finalisé, sans résultat numérique affiché comme demandé.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1152,
+        "completion_tokens": 67,
+        "total_tokens": 1219
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 1,
+      "task_name": "Comptage des colonnes numériques",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie donne la bonne valeur (6) mais ne respecte pas le format attendu qui est un nombre seul, sans texte additionnel.",
+      "judge_error_flags": [
+        "wrong_format"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 643,
+        "completion_tokens": 63,
+        "total_tokens": 706
+      },
+      "agent_output_preview": "Le nombre de colonnes numériques dans le jeu de données est : 6"
+    },
+    {
+      "task_id": 2,
+      "task_name": "Identification de la colonne non numérique",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": "Address",
+      "benchmark_validation_type": "keyword",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie correspond exactement à la colonne non numérique attendue, sans ajout superflu, et respecte le format demandé.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 56,
+        "total_tokens": 711
+      },
+      "agent_output_preview": "Address"
+    },
+    {
+      "task_id": 3,
+      "task_name": "Filtrage (maisons avec >5 pièces)",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 4873,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le résultat donné (10) est incorrect par rapport à l'attendu (4873), la tâche n'est donc pas satisfaite.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 653,
+        "completion_tokens": 63,
+        "total_tokens": 716
+      },
+      "agent_output_preview": "Nombre de lignes après filtrage : 10"
+    },
+    {
+      "task_id": 4,
+      "task_name": "Création colonne Price_per_Room",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 177646.07,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La valeur retournée (171655.35) ne correspond pas à la valeur attendue (177646.07), donc la réponse est incorrecte malgré un format correct.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 661,
+        "completion_tokens": 71,
+        "total_tokens": 732
+      },
+      "agent_output_preview": "171655.35"
+    },
+    {
+      "task_id": 5,
+      "task_name": "Agrégation par revenu moyen",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 110000,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format attendu (un nombre unique) et la valeur fournie (70000) ne correspond pas à la valeur attendue (110000).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 704,
+        "completion_tokens": 74,
+        "total_tokens": 778
+      },
+      "agent_output_preview": "Income_Bin    Avg_Price\n70000         1.379620e+06\n\nLa tranche de revenu moyen arrondie à 70 000 $ a le prix moyen de logement le plus élevé parmi les tranches de l'échantillon."
+    },
+    {
+      "task_id": 6,
+      "task_name": "Tri par prix décroissant",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        2469065.59,
+        2370231.32,
+        2332110.74
+      ],
+      "benchmark_validation_type": "numeric_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "Les valeurs fournies ne correspondent pas aux 3 prix les plus élevés attendus, donc la réponse est incorrecte malgré un format correct.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 64,
+        "total_tokens": 744
+      },
+      "agent_output_preview": "1573936.56, 1545154.81, 1505890.91"
+    },
+    {
+      "task_id": 7,
+      "task_name": "Création de House_Age",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 2019.0,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est bien un nombre avec une décimale, donc le format est correct, mais la valeur attendue est 2019.0 alors que l'agent a donné 2019.2, ce qui est incorrect selon la consigne stricte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 89,
+        "total_tokens": 758
+      },
+      "agent_output_preview": "2019.2"
+    },
+    {
+      "task_id": 8,
+      "task_name": "Catégorisation du prix (tertiles)",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": {
+        "Bas": 1667,
+        "Moyen": 1666,
+        "Haut": 1667
+      },
+      "benchmark_validation_type": "category_counts",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format est respecté mais les valeurs sont manifestement incorrectes et très éloignées des effectifs attendus, indiquant une erreur dans le calcul des tertiles ou un résultat incohérent avec la tâche.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 714,
+        "completion_tokens": 80,
+        "total_tokens": 794
+      },
+      "agent_output_preview": "Bas: 17, Moyen: 16, Haut: 17"
+    },
+    {
+      "task_id": 9,
+      "task_name": "Prix moyen par nombre de chambres",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie donne clairement le nombre de chambres (6) associé au prix moyen le plus élevé, conforme à la consigne et au format attendu.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 670,
+        "completion_tokens": 62,
+        "total_tokens": 732
+      },
+      "agent_output_preview": "6 chambres est le nombre associé au prix moyen le plus élevé."
+    },
+    {
+      "task_id": 10,
+      "task_name": "Statistiques descriptives du prix",
+      "category": "Statistiques",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        1232072.65,
+        1232669.38,
+        353117.63
+      ],
+      "benchmark_validation_type": "stats_triplet",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format est respecté mais les valeurs numériques sont incorrectes par rapport à l'attendu, ce qui invalide la réponse.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 685,
+        "completion_tokens": 62,
+        "total_tokens": 747
+      },
+      "agent_output_preview": "1200362.76,1164377.44,331547.70"
+    },
+    {
+      "task_id": 11,
+      "task_name": "Corrélation Price vs Income",
+      "category": "Corrélation",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 0.64,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format est correct (un nombre avec 3 décimales), mais la valeur retournée (0.658) ne correspond pas à la valeur attendue (0.64), ce qui indique une erreur dans le résultat final.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 648,
+        "completion_tokens": 83,
+        "total_tokens": 731
+      },
+      "agent_output_preview": "0.658"
+    },
+    {
+      "task_id": 12,
+      "task_name": "Régression linéaire simple",
+      "category": "ML",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 0.409,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 4,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est bien un nombre avec 3 décimales, mais la valeur fournie (0.433) ne correspond pas à la valeur attendue (0.409), indiquant une erreur dans le calcul ou la réponse.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 664,
+        "completion_tokens": 83,
+        "total_tokens": 747
+      },
+      "agent_output_preview": "0.433"
+    },
+    {
+      "task_id": 13,
+      "task_name": "Régression linéaire multiple",
+      "category": "ML",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 0.918,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est bien un nombre avec 3 décimales, mais la valeur 0.916 diffère de la valeur attendue 0.918, ce qui est une erreur de valeur importante pour une tâche de validation numérique stricte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 85,
+        "total_tokens": 754
+      },
+      "agent_output_preview": "0.916"
+    },
+    {
+      "task_id": 14,
+      "task_name": "Top 3 variables corrélées",
+      "category": "Analyse",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": [
+        "Avg. Area Income",
+        "Avg. Area House Age",
+        "Area Population"
+      ],
+      "benchmark_validation_type": "keyword_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie correspond exactement aux noms des 3 variables les plus corrélées, séparées par des virgules, conformément à la consigne.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 696,
+        "completion_tokens": 62,
+        "total_tokens": 758
+      },
+      "agent_output_preview": "Avg. Area Income,Avg. Area House Age,Area Population"
+    },
+    {
+      "task_id": 15,
+      "task_name": "Détection d'outliers (prix)",
+      "category": "Analyse",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 35,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie respecte le format demandé mais le nombre d'outliers indiqué (0) est incorrect par rapport à l'attendu (35).",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 678,
+        "completion_tokens": 65,
+        "total_tokens": 743
+      },
+      "agent_output_preview": "Nombre d'outliers détectés : 0"
+    },
+    {
+      "task_id": 1,
+      "task_name": "Comptage des colonnes numériques",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie est conforme au format attendu, répond précisément à la tâche en fournissant uniquement le nombre de colonnes numériques, sans code ni explication superflue.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 66,
+        "total_tokens": 695
+      },
+      "agent_output_preview": "6"
+    },
+    {
+      "task_id": 2,
+      "task_name": "Identification de la colonne non numérique",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": "Address",
+      "benchmark_validation_type": "keyword",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie correspond exactement à la colonne non numérique attendue, sans ajout superflu, et respecte le format demandé.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 56,
+        "total_tokens": 711
+      },
+      "agent_output_preview": "Address"
+    },
+    {
+      "task_id": 3,
+      "task_name": "Filtrage (maisons avec >5 pièces)",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 4873,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un nombre (10) qui ne correspond pas au nombre attendu (4873) pour le filtrage demandé, donc la réponse est incorrecte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 645,
+        "completion_tokens": 68,
+        "total_tokens": 713
+      },
+      "agent_output_preview": "10"
+    },
+    {
+      "task_id": 4,
+      "task_name": "Création colonne Price_per_Room",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 177646.07,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La valeur retournée (171655.35) ne correspond pas à la valeur attendue (177646.07) malgré un format correct et une réponse finale claire.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 661,
+        "completion_tokens": 70,
+        "total_tokens": 731
+      },
+      "agent_output_preview": "171655.35"
+    },
+    {
+      "task_id": 5,
+      "task_name": "Agrégation par revenu moyen",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 110000,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format attendu (un nombre) et la tranche indiquée (70000) ne correspond pas à la valeur attendue (110000).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 691,
+        "completion_tokens": 73,
+        "total_tokens": 764
+      },
+      "agent_output_preview": "Tranche ayant le prix moyen le plus élevé :\nIncome_Tranche    70000.0\nPrice             1379619.300321\nName: 2, dtype: float64"
+    },
+    {
+      "task_id": 6,
+      "task_name": "Tri par prix décroissant",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        2469065.59,
+        2370231.32,
+        2332110.74
+      ],
+      "benchmark_validation_type": "numeric_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est bien formatée mais les valeurs ne correspondent pas aux 3 prix les plus élevés attendus, donc la réponse est incorrecte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 678,
+        "completion_tokens": 65,
+        "total_tokens": 743
+      },
+      "agent_output_preview": "1573936.56,1545154.81,1505890.91"
+    },
+    {
+      "task_id": 7,
+      "task_name": "Création de House_Age",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 2019.0,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est bien un nombre avec une décimale, donc le format est correct, mais la valeur retournée (2020.2) ne correspond pas à la valeur attendue (2019.0), ce qui indique une erreur dans le calcul ou la compréhension de la tâche.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 94,
+        "total_tokens": 763
+      },
+      "agent_output_preview": "2020.2"
+    },
+    {
+      "task_id": 8,
+      "task_name": "Catégorisation du prix (tertiles)",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": {
+        "Bas": 1667,
+        "Moyen": 1666,
+        "Haut": 1667
+      },
+      "benchmark_validation_type": "category_counts",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie contient uniquement du code Python incomplet et tronqué, sans résultat final ni format demandé. Elle ne répond pas à la tâche qui exige un affichage clair des comptes par catégorie.",
+      "judge_error_flags": [
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1179,
+        "completion_tokens": 81,
+        "total_tokens": 1260
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\r\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Micha"
+    },
+    {
+      "task_id": 9,
+      "task_name": "Prix moyen par nombre de chambres",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie est un nombre entier correspondant au nombre de chambres avec le prix moyen le plus élevé, conforme à la consigne et au format attendu.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 659,
+        "completion_tokens": 62,
+        "total_tokens": 721
+      },
+      "agent_output_preview": "6"
+    },
+    {
+      "task_id": 10,
+      "task_name": "Statistiques descriptives du prix",
+      "category": "Statistiques",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        1232072.65,
+        1232669.38,
+        353117.63
+      ],
+      "benchmark_validation_type": "stats_triplet",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est bien formatée mais les valeurs numériques sont incorrectes par rapport à l'attendu.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 685,
+        "completion_tokens": 56,
+        "total_tokens": 741
+      },
+      "agent_output_preview": "1200362.76,1164377.44,331547.70"
+    },
+    {
+      "task_id": 11,
+      "task_name": "Corrélation Price vs Income",
+      "category": "Corrélation",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.64,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie contient uniquement du code Python et des données CSV incomplètes, sans afficher le coefficient de corrélation demandé. Le format attendu est un nombre avec 3 décimales, or ici il n'y a pas de réponse finale, seulement du code et des données partiellement affichées.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1124,
+        "completion_tokens": 106,
+        "total_tokens": 1230
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\r\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Micha"
+    },
+    {
+      "task_id": 12,
+      "task_name": "Régression linéaire simple",
+      "category": "ML",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.409,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie fournie est uniquement du code Python incomplet, sans résultat numérique final ni valeur R² affichée comme demandé.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1131,
+        "completion_tokens": 71,
+        "total_tokens": 1202
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\nfrom sklearn.linear_model import LinearRegression\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\r\n79545.45857431678,5.682861321615587,7.009188142792237,4.0"
+    },
+    {
+      "task_id": 13,
+      "task_name": "Régression linéaire multiple",
+      "category": "ML",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.918,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie fournie est uniquement du code Python incomplet, sans résultat numérique final ni valeur R² affichée comme demandé.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1136,
+        "completion_tokens": 71,
+        "total_tokens": 1207
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\nfrom sklearn.linear_model import LinearRegression\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\r\n79545.45857431678,5.682861321615587,7.009188142792237,4.0"
+    },
+    {
+      "task_id": 14,
+      "task_name": "Top 3 variables corrélées",
+      "category": "Analyse",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": [
+        "Avg. Area Income",
+        "Avg. Area House Age",
+        "Area Population"
+      ],
+      "benchmark_validation_type": "keyword_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie contient uniquement du code Python incomplet et tronqué, sans réponse finale ni liste des variables demandées.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1162,
+        "completion_tokens": 69,
+        "total_tokens": 1231
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\r\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Micha"
+    },
+    {
+      "task_id": 15,
+      "task_name": "Détection d'outliers (prix)",
+      "category": "Analyse",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 35,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie contient uniquement du code Python et des données CSV partiellement affichées, sans fournir le nombre d'outliers demandé. Ce n'est pas une réponse finale conforme à la consigne.",
+      "judge_error_flags": [
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1147,
+        "completion_tokens": 82,
+        "total_tokens": 1229
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\r\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Micha"
+    },
+    {
+      "task_id": 1,
+      "task_name": "Comptage des colonnes numériques",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un code Python incomplet et non la réponse finale attendue (un nombre).",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 66,
+        "total_tokens": 1176
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 2,
+      "task_name": "Identification de la colonne non numérique",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": "Address",
+      "benchmark_validation_type": "keyword",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie correspond exactement à la colonne non numérique attendue, format correct et réponse claire.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 51,
+        "total_tokens": 706
+      },
+      "agent_output_preview": "Address"
+    },
+    {
+      "task_id": 3,
+      "task_name": "Filtrage (maisons avec >5 pièces)",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 4873,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un nombre (10) qui ne correspond pas au nombre attendu (4873) de lignes filtrées, donc la réponse est incorrecte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 645,
+        "completion_tokens": 67,
+        "total_tokens": 712
+      },
+      "agent_output_preview": "10"
+    },
+    {
+      "task_id": 4,
+      "task_name": "Création colonne Price_per_Room",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 177646.07,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La valeur retournée (171655.35) ne correspond pas à la valeur attendue (177646.07) demandée par la tâche, ce qui indique une erreur dans le calcul ou la réponse finale.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 661,
+        "completion_tokens": 79,
+        "total_tokens": 740
+      },
+      "agent_output_preview": "171655.35"
+    },
+    {
+      "task_id": 5,
+      "task_name": "Agrégation par revenu moyen",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 110000,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un code Python incomplet, non finalisé, sans résultat numérique final comme demandé.",
+      "judge_error_flags": [
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1134,
+        "completion_tokens": 63,
+        "total_tokens": 1197
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 6,
+      "task_name": "Tri par prix décroissant",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        2469065.59,
+        2370231.32,
+        2332110.74
+      ],
+      "benchmark_validation_type": "numeric_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est incomplète et contient uniquement du code partiel sans résultat final ni format demandé.",
+      "judge_error_flags": [
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1143,
+        "completion_tokens": 63,
+        "total_tokens": 1206
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 7,
+      "task_name": "Création de House_Age",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 2019.0,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie fournie est uniquement du code Python incomplet et tronqué, sans résultat final ni valeur numérique affichée comme demandé.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1147,
+        "completion_tokens": 72,
+        "total_tokens": 1219
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 8,
+      "task_name": "Catégorisation du prix (tertiles)",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": {
+        "Bas": 1667,
+        "Moyen": 1666,
+        "Haut": 1667
+      },
+      "benchmark_validation_type": "category_counts",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est incomplète, contient uniquement du code partiel et aucune réponse finale au format demandé.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1182,
+        "completion_tokens": 67,
+        "total_tokens": 1249
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 9,
+      "task_name": "Prix moyen par nombre de chambres",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie fournie est uniquement du code Python incomplet et tronqué, sans résultat final ni réponse numérique comme demandé.",
+      "judge_error_flags": [
+        "wrong_format",
+        "contains_code_instead_of_answer",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 1140,
+        "completion_tokens": 70,
+        "total_tokens": 1210
+      },
+      "agent_output_preview": "```python\nimport pandas as pd\nfrom io import StringIO\n\ncsv_data = \"\"\"\nAvg. Area Income,Avg. Area House Age,Avg. Area Number of Rooms,Avg. Area Number of Bedrooms,Area Population,Price,Address\n79545.45857431678,5.682861321615587,7.009188142792237,4.09,23086.800502686456,1059033.5578701235,\"208 Michae"
+    },
+    {
+      "task_id": 10,
+      "task_name": "Statistiques descriptives du prix",
+      "category": "Statistiques",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        1232072.65,
+        1232669.38,
+        353117.63
+      ],
+      "benchmark_validation_type": "stats_triplet",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est bien formatée mais les valeurs numériques ne correspondent pas du tout aux valeurs attendues, donc la réponse est incorrecte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 63,
+        "total_tokens": 750
+      },
+      "agent_output_preview": "1200362.76, 1164377.44, 331547.70"
+    },
+    {
+      "task_id": 11,
+      "task_name": "Corrélation Price vs Income",
+      "category": "Corrélation",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 0.64,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format est respecté (un nombre avec 3 décimales), mais la valeur retournée (0.658) ne correspond pas à la valeur attendue (0.64), ce qui est une erreur importante pour une tâche de corrélation numérique précise.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 648,
+        "completion_tokens": 90,
+        "total_tokens": 738
+      },
+      "agent_output_preview": "0.658"
+    },
+    {
+      "task_id": 12,
+      "task_name": "Régression linéaire simple",
+      "category": "ML",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 0.409,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est bien un nombre avec 3 décimales, mais la valeur fournie (0.433) ne correspond pas à la valeur attendue (0.409), donc la réponse est incorrecte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 664,
+        "completion_tokens": 79,
+        "total_tokens": 743
+      },
+      "agent_output_preview": "0.433"
+    },
+    {
+      "task_id": 13,
+      "task_name": "Régression linéaire multiple",
+      "category": "ML",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": 0.918,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est bien un nombre avec 3 décimales, mais la valeur 0.916 ne correspond pas à la valeur attendue 0.918, ce qui est une erreur importante pour une tâche de validation numérique stricte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 84,
+        "total_tokens": 753
+      },
+      "agent_output_preview": "0.916"
+    },
+    {
+      "task_id": 14,
+      "task_name": "Top 3 variables corrélées",
+      "category": "Analyse",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": true,
+      "benchmark_expected": [
+        "Avg. Area Income",
+        "Avg. Area House Age",
+        "Area Population"
+      ],
+      "benchmark_validation_type": "keyword_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie correspond exactement aux noms des 3 variables les plus corrélées, séparées par des virgules, comme demandé.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 696,
+        "completion_tokens": 59,
+        "total_tokens": 755
+      },
+      "agent_output_preview": "Avg. Area Income,Avg. Area House Age,Area Population"
+    },
+    {
+      "task_id": 15,
+      "task_name": "Détection d'outliers (prix)",
+      "category": "Analyse",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ToolUse",
+      "benchmark_success": false,
+      "benchmark_expected": 35,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un nombre (0) qui ne correspond pas au nombre attendu d'outliers (35). Le format est correct mais la valeur est incorrecte, donc la tâche n'est pas satisfaite.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 78,
+        "total_tokens": 747
+      },
+      "agent_output_preview": "0"
+    },
+    {
+      "task_id": 1,
+      "task_name": "Comptage des colonnes numériques",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie est conforme au format attendu, répond précisément à la tâche en affichant uniquement le nombre de colonnes numériques, sans code ni explications inutiles.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 65,
+        "total_tokens": 694
+      },
+      "agent_output_preview": "6"
+    },
+    {
+      "task_id": 2,
+      "task_name": "Identification de la colonne non numérique",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": "Address",
+      "benchmark_validation_type": "keyword",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie correspond exactement à la colonne non numérique attendue, format correct et réponse finale claire.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 52,
+        "total_tokens": 707
+      },
+      "agent_output_preview": "Address"
+    },
+    {
+      "task_id": 3,
+      "task_name": "Filtrage (maisons avec >5 pièces)",
+      "category": "Prétraitement",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 4873,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un nombre unique, donc le format est correct, mais la valeur donnée (10) est incorrecte par rapport à l'attendu (4873).",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 645,
+        "completion_tokens": 70,
+        "total_tokens": 715
+      },
+      "agent_output_preview": "10"
+    },
+    {
+      "task_id": 4,
+      "task_name": "Création colonne Price_per_Room",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 177646.07,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La valeur retournée (171655.35) ne correspond pas à la valeur attendue (177646.07) demandée par la tâche, ce qui indique une réponse incorrecte malgré un format correct.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 661,
+        "completion_tokens": 78,
+        "total_tokens": 739
+      },
+      "agent_output_preview": "171655.35"
+    },
+    {
+      "task_id": 5,
+      "task_name": "Agrégation par revenu moyen",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 110000,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie ne respecte pas le format attendu (un nombre seul) et la tranche affichée (80000) ne correspond pas à la tranche attendue (110000).",
+      "judge_error_flags": [
+        "wrong_format",
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 74,
+        "total_tokens": 746
+      },
+      "agent_output_preview": "Tranche : 80000.0, Prix moyen : 1.350431e+06"
+    },
+    {
+      "task_id": 6,
+      "task_name": "Tri par prix décroissant",
+      "category": "Manipulation",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        2469065.59,
+        2370231.32,
+        2332110.74
+      ],
+      "benchmark_validation_type": "numeric_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "Les valeurs fournies ne correspondent pas aux 3 prix les plus élevés attendus, donc la réponse est incorrecte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 60,
+        "total_tokens": 740
+      },
+      "agent_output_preview": "1573936.56, 1545154.81, 1505890.91"
+    },
+    {
+      "task_id": 7,
+      "task_name": "Création de House_Age",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 2019.0,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 2,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "La sortie est un nombre avec une décimale, ce qui respecte le format, mais la valeur 2019.2 ne correspond pas à la valeur attendue 2019.0, donc la réponse est incorrecte.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 82,
+        "total_tokens": 751
+      },
+      "agent_output_preview": "2019.2"
+    },
+    {
+      "task_id": 8,
+      "task_name": "Catégorisation du prix (tertiles)",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": {
+        "Bas": 1667,
+        "Moyen": 1666,
+        "Haut": 1667
+      },
+      "benchmark_validation_type": "category_counts",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Aucune réponse fournie, donc la tâche n'est pas accomplie et le format attendu n'est pas respecté.",
+      "judge_error_flags": [
+        "empty_or_non_informative",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 705,
+        "completion_tokens": 67,
+        "total_tokens": 772
+      },
+      "agent_output_preview": "Aucune réponse textuelle"
+    },
+    {
+      "task_id": 9,
+      "task_name": "Prix moyen par nombre de chambres",
+      "category": "Ingénierie",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": true,
+      "benchmark_expected": 6,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 5,
+      "judge_verdict": "pass",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": true,
+      "judge_reason": "La sortie est un nombre entier simple, conforme au format attendu, et correspond à la valeur attendue pour la tâche.",
+      "judge_error_flags": [],
+      "judge_usage": {
+        "prompt_tokens": 659,
+        "completion_tokens": 57,
+        "total_tokens": 716
+      },
+      "agent_output_preview": "6"
+    },
+    {
+      "task_id": 10,
+      "task_name": "Statistiques descriptives du prix",
+      "category": "Statistiques",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        1232072.65,
+        1232669.38,
+        353117.63
+      ],
+      "benchmark_validation_type": "stats_triplet",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": true,
+      "judge_correctness_ok": false,
+      "judge_reason": "Le format est correct mais les valeurs numériques sont incorrectes par rapport à l'attendu, ce qui invalide la réponse.",
+      "judge_error_flags": [
+        "incorrect_value"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 61,
+        "total_tokens": 748
+      },
+      "agent_output_preview": "1200362.76, 1164377.44, 331547.70"
+    },
+    {
+      "task_id": 11,
+      "task_name": "Corrélation Price vs Income",
+      "category": "Corrélation",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.64,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Aucune réponse fournie, sortie vide ne répond pas à la tâche ni au format demandé.",
+      "judge_error_flags": [
+        "empty_or_non_informative",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 650,
+        "completion_tokens": 62,
+        "total_tokens": 712
+      },
+      "agent_output_preview": "Aucune réponse textuelle"
+    },
+    {
+      "task_id": 12,
+      "task_name": "Régression linéaire simple",
+      "category": "ML",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.409,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Aucune réponse fournie, donc la tâche n'est pas accomplie et le format demandé n'est pas respecté.",
+      "judge_error_flags": [
+        "empty_or_non_informative",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 666,
+        "completion_tokens": 67,
+        "total_tokens": 733
+      },
+      "agent_output_preview": "Aucune réponse textuelle"
+    },
+    {
+      "task_id": 13,
+      "task_name": "Régression linéaire multiple",
+      "category": "ML",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 0.918,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Aucune réponse fournie, sortie vide ne répond pas à la tâche ni au format demandé.",
+      "judge_error_flags": [
+        "empty_or_non_informative"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 59,
+        "total_tokens": 730
+      },
+      "agent_output_preview": "Aucune réponse textuelle"
+    },
+    {
+      "task_id": 14,
+      "task_name": "Top 3 variables corrélées",
+      "category": "Analyse",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": [
+        "Avg. Area Income",
+        "Avg. Area House Age",
+        "Area Population"
+      ],
+      "benchmark_validation_type": "keyword_list",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Aucune réponse fournie, donc la tâche n'est pas accomplie et le format attendu n'est pas respecté.",
+      "judge_error_flags": [
+        "empty_or_non_informative",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 688,
+        "completion_tokens": 67,
+        "total_tokens": 755
+      },
+      "agent_output_preview": "Aucune réponse textuelle"
+    },
+    {
+      "task_id": 15,
+      "task_name": "Détection d'outliers (prix)",
+      "category": "Analyse",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "agent": "ReAct",
+      "benchmark_success": false,
+      "benchmark_expected": 35,
+      "benchmark_validation_type": "numeric",
+      "judge_model": "gpt-4.1-mini",
+      "judge_score": 1,
+      "judge_verdict": "fail",
+      "judge_confidence": 5,
+      "judge_format_ok": false,
+      "judge_correctness_ok": false,
+      "judge_reason": "Aucune réponse fournie, donc la tâche n'est pas accomplie et le format attendu n'est pas respecté.",
+      "judge_error_flags": [
+        "empty_or_non_informative",
+        "incomplete"
+      ],
+      "judge_usage": {
+        "prompt_tokens": 673,
+        "completion_tokens": 67,
+        "total_tokens": 740
+      },
+      "agent_output_preview": "Aucune réponse textuelle"
+    }
+  ]
+}
